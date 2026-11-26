@@ -1,7 +1,7 @@
 export const profile = {
-  name: "Fotiou Dimitrios",
-  title: "MEng Electrical and Computer Engineer",
-  role: "AI Engineer",
+  name: "Dimitrios Fotiou",
+  title: "Computer Vision Engineer · Perception for Robotics & Industry",
+  role: "MEng Electrical and Computer Engineer",
   location: "Thessaloniki, Greece",
   avatar: "images/dimfot.jpg", // kept relative; component will prepend BASE_URL
   email: "fotiou.dimitris3@gmail.com",
@@ -16,14 +16,15 @@ export const profile = {
       label: "Dimitrios Fotiou",
       url: "https://www.linkedin.com/in/dimitrios-fotiou-a74200189",
     },
-    // Uncomment if you want a CV link:
-    // { type: "cv", label: "CV", url: "/cv_fotiou.pdf" },
   ],
-  about: "I build AI systems for robotic and automation systems. My experience includes developing Greece's first autonomous Formula Student car and contributing to TEMA, an €11M EU disaster management project. Currently, I’m implementing Industry 4.0 solutions for major aluminum producers. I graduated with distinction (GPA: 8.99) in minimum time from the Polytechnic School of ECE in Thessaloniki.",
+  about: [
+    "I build perception systems that leave the lab and work in the field. I developed perception and sensor fusion for Greece's first autonomous Formula Student car, built multi-spectral wildfire detection for drones in the €11M EU TEMA project, and now deploy AI surface inspection on production lines for major aluminum producers at D-cube.",
+    "I work across camera and LiDAR perception, simulation for testing and synthetic data (Gazebo, CARLA, Blender), and real-time GPU inference and serving (CUDA, TensorRT, Triton Inference Server, ROS2), taking models from simulation to systems that run on real hardware.",
+  ],
 };
 
 export const athletic_profile = {
-  name: "Fotiou Dimitrios",
+  name: "Dimitrios Fotiou",
   title: "Long Distance Runner",
   location: "Thessaloniki, Greece",
   avatar: "images/athliteic_prof2.jpg", // kept relative; component will prepend BASE_URL

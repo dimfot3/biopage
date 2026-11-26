@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { athleticProfile, progressionData } from './data/athletic'; 
 import { athletic_profile } from './data/profile'; 
 import { SocialIcon } from './Icons';
@@ -110,13 +110,10 @@ const PersonalBests = ({ records, isSpeedMode }) => (
   </>
 );
 
-const MissionLog = ({ raceHistory, displayedRaces, isExpanded, setIsExpanded }) => (
+const MissionLog = ({ raceHistory }) => (
   <section className="card section history-module">
     <div className="section-head">
       <div className="module-label" style={{ marginBottom: 0 }}>MISSION_LOG // RACE_HISTORY</div>
-      <button className="expand-btn" onClick={() => setIsExpanded(!isExpanded)}>
-        {isExpanded ? 'Collapse' : 'Expand_All'}
-      </button>
     </div>
     
     <div className="log-table-wrapper">
@@ -131,7 +128,7 @@ const MissionLog = ({ raceHistory, displayedRaces, isExpanded, setIsExpanded }) 
           </tr>
         </thead>
         <tbody>
-          {displayedRaces.map((race, i) => (
+          {raceHistory.map((race, i) => (
             <tr key={i} className="log-row">
               <td className="dim date-cell">{race.date}</td>
               <td className="highlight name-cell">{race.name}</td>
@@ -148,10 +145,6 @@ const MissionLog = ({ raceHistory, displayedRaces, isExpanded, setIsExpanded }) 
 
 export default function AthleticPage({ isSpeedMode }) {
   const { records, annualVolume, raceHistory } = athleticProfile;
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  const displayedRaces = isExpanded ? raceHistory : raceHistory.slice(0, 5);
-
   // Scaling logic: Anchored to bottom, height extends UPWARD
   const getH = (val, max) => `${Math.max((val / max) * 100, 8)}%`;
 
@@ -166,12 +159,7 @@ export default function AthleticPage({ isSpeedMode }) {
 
         <PersonalBests records={records} isSpeedMode={isSpeedMode} />
 
-        <MissionLog
-          raceHistory={raceHistory}
-          displayedRaces={displayedRaces}
-          isExpanded={isExpanded}
-          setIsExpanded={setIsExpanded}
-        />
+        <MissionLog raceHistory={raceHistory} />
       </main>
     </div>
   );

@@ -1,23 +1,21 @@
 // src/BioPage.jsx (The new, clean version)
 
-import React, { useRef } from 'react';
-import { NEWS } from './data/news';
+import { useRef, useState } from 'react';
+import { EXPERIENCE } from './data/news';
 import { PROJECTS } from './data/projects';
 import { profile } from './data/profile';
 import { SocialIcon } from './Icons.jsx';
 
-const formatDate = (dateStr) => 
-  new Date(dateStr).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
-
-const ProfileSection = ({ profile, imgSrc, SocialIcon }) => (
+const ProfileSection = ({ profile, imgSrc }) => (
   <section className="card profile">
-    <img className="avatar" src={imgSrc} alt="Your portrait" />
+    <img className="avatar" src={imgSrc} alt={profile.name} width="180" height="180" />
 
     <div className="bio">
       <h1>{profile.name}</h1>
 
       <div className="title">
-        {profile.title} <br /> {profile.role} · {profile.location}
+        <div className="title-main">{profile.title}</div>
+        <div className="title-sub">{[profile.role, profile.location].filter(Boolean).join(' · ')}</div>
       </div>
 
       <ul className="pills">
@@ -50,123 +48,102 @@ const ProfileSection = ({ profile, imgSrc, SocialIcon }) => (
         ))}
       </ul>
 
-      <p className="about">{profile.about}</p>
+      {[].concat(profile.about).map((para, i) => <p className="about" key={i}>{para}</p>)}
     </div>
   </section>
 );
 
-const MilestonesSection = ({ isSpeedMode, newsTrackRef, scrollTrack, NEWS, formatDate }) => {
+const ExperienceSection = ({ items }) => (
+  <section className="card section" aria-labelledby="experience">
+    <div className="section-head"><h3 id="experience">Experience</h3></div>
+    <ol className="experience-list">
+      {items.map((e) => (
+        <li key={e.id} className="experience-item">
+          <div className="experience-line">
+            <strong>{e.role}</strong>
+            {' · '}
+            {e.url ? <a href={e.url} target="_blank" rel="noopener noreferrer">{e.org}</a> : e.org}
+            <span className="experience-years">{e.years}</span>
+          </div>
+          <p className="experience-desc">{e.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+);
 
-
-  return (
-    <section className="card section news-wrap" aria-label="Milestones">
-      <div className="section-head">
-        <h3>Milestones</h3>
-        <div className="news-controls">
-          <button className="icon-btn" onClick={() => scrollTrack(newsTrackRef, -1, '.news-card')}>◀</button>
-          <button className="icon-btn" onClick={() => scrollTrack(newsTrackRef, 1, '.news-card')}>▶</button>
-        </div>
+const ProjectImage = ({ src, alt }) => {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <div className="project-img project-img-fallback" role="img" aria-label={alt}>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" />
+        </svg>
       </div>
-
-      <div className="news-track" ref={newsTrackRef}>
-        {NEWS.map((item) => {
-          const start = formatDate(item.startDate);
-          const end = item.endDate ? formatDate(item.endDate) : 'Present';
-
-          return (
-            <article key={item.id} className="card news-card">
-              <img src={item.image} alt={item.title} />
-              <div className="news-body">
-                <h4>{item.title}</h4>
-                <small className="news-date">
-                  {start} – {end}
-                </small>
-                <p>{item.desc}</p>
-                {item.url && (
-                  <a
-                    className="pill"
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Read more →
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
+    );
+  }
+  return <img className="project-img" src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
 };
 
-const ProjectsSection = ({ isSpeedMode, projectsTrackRef, scrollProjects, PROJECTS }) => (
-  <section className="card section" aria-label="Projects">
-    <div className="section-head">
-      <h3>Projects</h3>
-      <div className="news-controls">
-        <button className="icon-btn" onClick={() => scrollProjects(-1)}>◀</button>
-        <button className="icon-btn" onClick={() => scrollProjects(1)}>▶</button>
+const ProjectCard = ({ project: p, isSpeedMode }) => (
+  <article className="card project-card">
+    {p.image ? (
+      <ProjectImage src={p.image} alt={p.title} />
+    ) : (
+      <div className="project-concept" aria-label="Background evidence becomes a foreground mask">
+        <span>Background evidence</span><span aria-hidden="true">↓</span><strong>Foreground mask</strong>
+      </div>
+    )}
+    <div className="project-body">
+      {p.eyebrow && <small className="project-eyebrow">{p.eyebrow}</small>}
+      <h4>{p.title}</h4>
+      {p.subtitle && <small className="project-subtitle">{p.subtitle}</small>}
+      {!isSpeedMode && <p>{p.desc}</p>}
+      {p.result && <p className="project-result">{p.result}</p>}
+      {!isSpeedMode && p.tags?.length > 0 && (
+        <ul className="chips">{p.tags.map(tag => <li className="chip" key={tag}>{tag}</li>)}</ul>
+      )}
+      {!isSpeedMode && p.tech?.length > 0 && <div className="tech-line">{p.tech.join(' · ')}</div>}
+      <div className="project-links">
+        {[
+          ['Paper', p.paper], ['Code', p.github], ['Project', p.website], ['Demo', p.demo],
+        ].filter(([, url]) => url).map(([label, url]) => (
+          <a className="pill" key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${p.title}`}>
+            {label} →
+          </a>
+        ))}
       </div>
     </div>
+  </article>
+);
 
-    <div className="projects-track" ref={projectsTrackRef}>
-      {PROJECTS.map((p) => {
-        const start = new Date(p.startDate).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
-        const end = p.endDate
-          ? new Date(p.endDate).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })
-          : 'Present';
+const SelectedWorkSection = ({ isSpeedMode, projects }) => (
+  <section className="card section" aria-labelledby="selected-work">
+    <div className="section-head"><h3 id="selected-work">Selected work</h3></div>
+    <div className="featured-grid">
+      {projects.map(p => <ProjectCard key={p.id} project={p} isSpeedMode={isSpeedMode} />)}
+    </div>
+  </section>
+);
 
-        // In speed mode, hide descriptions and tech stacks
-        const showDetails = !isSpeedMode; 
-
-        return (
-          <article key={p.id} className="card project-card">
-            <img className="project-img" src={p.image} alt={p.title} />
-            <div className="project-body">
-              <h4>{p.title}</h4>
-              
-              {showDetails && <p>{p.desc}</p>}
-
-              {/* Optional tags */}
-              {p.tags?.length > 0 && showDetails && (
-                <ul className="chips">
-                  {p.tags.map((t) => <li key={t} className="chip">{t}</li>)}
-                </ul>
-              )}
-
-              {/* Optional tech stack */}
-              {p.tech?.length > 0 && showDetails && (
-                <div className="tech-line">
-                  {p.tech.join(' · ')}
-                </div>
-              )}
-
-              {/* Optional links (always show links) */}
-              <div className="project-links">
-                {p.demo && (
-                  <a className="pill" href={p.demo} target="_blank" rel="noopener noreferrer">
-                    Demo →
-                  </a>
-                )}
-                {p.github && (
-                  <a className="pill" href={p.github} target="_blank" rel="noopener noreferrer">
-                    Code →
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        );
-      })}
+const MoreProjectsSection = ({ isSpeedMode, projectsTrackRef, scrollProjects, projects }) => (
+  <section className="card section" aria-labelledby="more-projects">
+    <div className="section-head">
+      <h3 id="more-projects">More projects</h3>
+      <div className="news-controls">
+        <button className="icon-btn" aria-label="Previous projects" onClick={() => scrollProjects(-1)}>◀</button>
+        <button className="icon-btn" aria-label="Next projects" onClick={() => scrollProjects(1)}>▶</button>
+      </div>
+    </div>
+    <div className="projects-track" ref={projectsTrackRef} tabIndex={0} aria-label="More projects carousel">
+      {projects.map(p => <ProjectCard key={p.id} project={p} isSpeedMode={isSpeedMode} />)}
     </div>
   </section>
 );
 
 // Accepts the isSpeedMode prop from the parent App component
 export default function BioPage({ isSpeedMode }) {
-  const newsTrackRef = useRef(null);
   const projectsTrackRef = useRef(null);
 
   const scrollTrack = (ref, direction, selector) => {
@@ -193,13 +170,11 @@ export default function BioPage({ isSpeedMode }) {
         <main className="content">
           
           {/* Top: Photo (left) + Bio (right) */}
-          <ProfileSection profile={profile} imgSrc={imgSrc} SocialIcon={SocialIcon} />
+          <ProfileSection profile={profile} imgSrc={imgSrc} />
 
-          {/* Below: News - Hides the entire section in Speed Mode */}
-          <MilestonesSection isSpeedMode={isSpeedMode} newsTrackRef={newsTrackRef} scrollTrack={scrollTrack} NEWS={NEWS} formatDate={formatDate} />
-
-          {/* Projects */}
-          <ProjectsSection isSpeedMode={isSpeedMode} projectsTrackRef={projectsTrackRef} scrollProjects={scrollProjects} PROJECTS={PROJECTS} />
+          <ExperienceSection items={EXPERIENCE} />
+          <SelectedWorkSection isSpeedMode={isSpeedMode} projects={PROJECTS.filter(p => p.featured)} />
+          <MoreProjectsSection isSpeedMode={isSpeedMode} projectsTrackRef={projectsTrackRef} scrollProjects={scrollProjects} projects={PROJECTS.filter(p => !p.featured)} />
         </main>
       </div>
     </>
