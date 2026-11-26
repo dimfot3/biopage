@@ -25,15 +25,15 @@ export const PROJECTS = [
   {
     id: 'robofirefusenet',
     title: 'RoboFireFuseNet',
-    desc: 'I co-developed visible and infrared fusion for real-time flame and smoke segmentation, tackling wildfire perception across complementary camera modalities.',
-    result: 'Published in Pattern Recognition Letters, 2026.',
+    desc: 'I designed and developed a real-time RGB-infrared fusion network for flame and smoke segmentation on drones in the EU TEMA project. It combines SwinV2 Transformer blocks with a PIDNet backbone and a detail-preserving decoder, staying robust when smoke hides fire from the RGB camera.',
+    result: 'First author · Pattern Recognition Letters, 2026 · State-of-the-art 88.2% mIoU on FLAME2 with 29.5M parameters.',
     featured: true,
     paper: 'https://doi.org/10.1016/j.patrec.2026.04.024',
     image: `${import.meta.env.BASE_URL}images/projects/robofirefusenet.webp`,
     demo: null,
     github: 'https://github.com/dimfot3/RoboFireFuseNet',
-    tags: ['RGB', 'Infrared', 'Wildfire', 'DNN'],
-    tech: ['Python', 'PyTorch']
+    tags: ['Multimodal Fusion', 'RGB-IR', 'Semantic Segmentation', 'Wildfire'],
+    tech: ['Python', 'PyTorch', 'Transformers']
   },
   {
     id: 'thesis-detection',
