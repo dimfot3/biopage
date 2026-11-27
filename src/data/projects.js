@@ -13,7 +13,7 @@ export const PROJECTS = [
   },
   {
     id: 'autonomous-thetis',
-    title: 'Thetis · Autonomous Formula Student Vehicle',
+    title: 'Thetis · First Greek Autonomous Formula Student Vehicle',
     desc: "I built cone detection and 6D pose estimation with YOLO and Perspective-n-Point, optimized inference in C++ with CUDA and TensorRT, and implemented Kalman-based sensor fusion, all integrated as ROS2 nodes in the car's autonomy stack. I also built a Gazebo simulation of the vehicle for testing perception and localization before track runs.",
     result: 'The team achieved 3rd in Skidpad and 4th in Dynamic Events at FS East with Greece’s first Formula Student autonomous vehicle.',
     featured: true,
