@@ -10,18 +10,18 @@ export const EXPERIENCE = [
   },
   {
     id: 'aiia-cvml',
-    role: 'Computer Vision Researcher',
+    role: 'Computer Vision Engineer & Researcher',
     org: 'AIIA Lab, AUTh',
     url: 'https://tema-project.eu/',
     years: '2024–2025',
-    desc: 'Developed AI pipelines for wildfire detection with drones and multi-spectral data as part of the TEMA project.',
+    desc: 'Built the fire detection pipeline for the TEMA project, from model training to edge deployment, and published a first-author paper on RGB-infrared fusion.',
   },
   {
     id: 'army-service',
     role: 'Programmer & Network Security Analyst',
     org: 'Military service',
     years: '2023–2024',
-    desc: 'Maintained and secured a 150+ node network, performed upgrades, malware analysis, and developed official websites.',
+    desc: 'Maintained and secured a network of 150+ nodes, analyzed malware, and built websites and web scraping tools.',
   },
   {
     id: 'certh-internship',

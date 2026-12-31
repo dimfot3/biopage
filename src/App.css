@@ -1,713 +1,146 @@
+/* Colours follow the visitor's system setting. */
 :root {
-    --bg-color: #f5f6f7;
-    --text-color: #1f2933;
-    --card-bg: #ffffff;
-    --card-shadow: rgba(0,0,0,.06);
-    --avatar-border: #d2d6db;
-    --title-color: #3e4c59;
-    --pill-bg: #d1fae5;
-    --pill-text: #065f46;
-    --about-color: #52606d;
-    --section-title: #1f2933;
-    --icon-btn-bg: #e4e7eb;
-    --icon-btn-color: #1f2933;
-    --icon-btn-hover-bg: #cbd2d9;
-    --news-card-bg: #ffffff;
-    --project-card-bg: #ffffff;
-    --news-body-title: #1f2933;
-    --news-body-text: #52606d;
-    --project-img-bg: #f0f4f8;
-    --project-body-title: #1f2933;
-    --project-body-text: #52606d;
-    --github-link-color: #065f46
+    color-scheme: light dark;
+    --page-bg: #ffffff;
+    --page-text: #1c1f1d;
+    --page-muted: #5f6762;
+    --page-line: #d9dedb;
+    --accent: #0a7a3f; /* links only: green from the Thetis livery */
 }
 
-.dark-theme {
-    --bg-color: #0f172a;
-    --text-color: #f1f5f9;
-    --card-bg: #1e293b;
-    --card-shadow: rgba(0,0,0,.4);
-    --avatar-border: #334155;
-    --title-color: #94a3b8;
-    --pill-bg: #334155;
-    --pill-text: #e2e8f0;
-    --about-color: #cbd5e1;
-    --section-title: #f8fafc;
-    --icon-btn-bg: #334155;
-    --icon-btn-color: #f1f5f9;
-    --icon-btn-hover-bg: #475569;
-    --news-card-bg: #0f172a;
-    --project-card-bg: #0f172a;
-    --news-body-title: #f8fafc;
-    --news-body-text: #cbd5e1;
-    --project-img-bg: #111;
-    --project-body-title: #f8fafc;
-    --project-body-text: #cbd5e1;
-    --github-link-color: white
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #141615;
+    --page-text: #e8ebe9;
+    --page-muted: #9aa39e;
+    --page-line: #303633;
+    --accent: #3ccb80;
+  }
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-  background: var(--bg-color);
-  color: var(--text-color);
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: var(--page-bg);
+  color: var(--page-text);
 }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-.container {
-  max-width: 1100px;
+/* ============================================================
+   BOTH PAGES, THEN MAIN PAGE SECTIONS
+   ============================================================ */
+.page {
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 24px;
-}
-.content {
-  display: grid;
-  gap: 20px;
-}
-
-.projects-track {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 8px;
-  -webkit-overflow-scrolling: touch;
-}
-.projects-track::-webkit-scrollbar { display: none; }
-.projects-track { scrollbar-width: none; }
-
-.project-card {
-  flex: 0 0 auto;
-  min-width: 240px;
-  max-width: 300px;
-  scroll-snap-align: start;
-}
-
-.card {
-  background: var(--card-bg);
-  border-radius: 14px;
-  box-shadow: 0 6px 24px var(--card-shadow);
-  overflow: hidden;
-}
-
-.profile {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 20px;
-  padding: 20px;
-  align-items: center;
-}
-.avatar {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 16px;
-  border: 3px solid var(--avatar-border);
-}
-.bio h1 {
-  margin: 0 0 4px;
-  font-size: 28px;
-  line-height: 1.2;
-}
-.title {
-  color: var(--title-color);
-  margin-bottom: 12px;
-}
-.title-main {
-  font-size: 1.15em;
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--text-color);
-}
-.dark-theme .title-main { color: #e6edf3; }
-.title-sub {
-  margin-top: 4px;
-  font-size: 0.85em;
-  color: var(--title-color);
-}
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
-  padding: 0;
-  list-style: none;
-}
-.pill {
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  font-size: 14px;
-  color: var(--pill-text);
-}
-.about {
-  margin: 0 0 12px;
-  color: var(--about-color);
-}
-
-.section {
-  padding: 18px;
-}
-.section h3 {
-  margin: 0 0 12px;
-  font-size: 20px;
-  color: var(--section-title);
-}
-
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-.icon-btn {
-  border: 0;
-  background: var(--icon-btn-bg);
-  color: var(--icon-btn-color);
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-.icon-btn:hover {
-  background: var(--icon-btn-hover-bg);
-}
-.icon-btn + .icon-btn {
-  margin-left: 8px;
-}
-
-.experience-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.experience-item {
-  padding: 12px 0;
-  border-top: 1px solid var(--avatar-border);
-}
-.experience-item:first-child { border-top: 0; }
-.experience-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 6px;
+  padding: 72px 32px 96px;
+  color: var(--page-text);
   font-size: 17px;
-  color: var(--project-body-title);
+  line-height: 1.6;
 }
-.experience-line a { color: var(--pill-text); }
-.experience-years {
-  margin-left: auto;
-  color: var(--title-color);
-  font-size: 15px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.experience-desc {
-  margin: 4px 0 0;
-  font-size: 0.9em;
-  line-height: 1.5;
-  color: var(--project-body-text);
-}
-.dark-theme .experience-desc { color: #9da7b3; }
+.page h1, .page h2, .page h3, .page p { margin: 0; }
+.page h1, .page h2 { font-weight: 600; }
+.page h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.02em; }
+.page h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 24px; }
+.page h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
+.page a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.page a:hover { text-decoration-thickness: 2px; }
+.page .muted { color: var(--page-muted); font-size: 15px; }
 
-.project-links {
-  display: flex;
-  gap: 8px;
-  margin-top: 0.75rem;
-}
+.text-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 
-.projects-grid {
+.intro {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
 }
-
-.project-card img {
+.intro-photo {
   width: 100%;
-  height: 160px;
-  object-fit: contain;
-  background-color: var(--project-img-bg);
-  padding: 8px;
-  border-radius: 8px;
-}
-.project-body {
-  padding: 12px;
-}
-.project-body h4 {
-  color: var(--project-body-title);
-}
-.project-body p {
-  color: var(--project-body-text);
-}
-.project-card {
-  background: var(--project-card-bg);
-}
-
-@media (max-width: 700px) {
-  .profile { grid-template-columns: 120px 1fr; }
-  .avatar { width: 120px; height: 120px; }
-}
-@media (max-width: 520px) {
-  .profile { grid-template-columns: 1fr; }
-  .avatar { width: 120px; height: 120px; }
-}
-
-li.pill.github a {
-  color: var(--github-link-color);
-  text-decoration: none !important;
-}
-li.pill.github a:hover {
-  color: var(--github-link-color);
-  text-decoration: none !important;
-}
-
-
-/* Base link style for pills inside the profile ONLY */
-.profile .pills .pill > a.profile__pill-link {
-  color: inherit;             /* inherits from .pill (your theme) */
-  text-decoration: none;      /* remove underline */
-  display: flex;              /* align icon + text */
-  align-items: center;
-}
-
-/* Social links default spacing */
-.profile .pills .pill > a.profile__pill-link[data-variant="social"] {
-  gap: 6px;
-}
-
-/* GitHub needs slightly tighter spacing */
-.profile .pills .pill > a.profile__pill-link[data-variant="social"][data-network="github"] {
-  gap: 4px;
-}
-
-/* Keep it clean on hover */
-.profile .pills .pill > a.profile__pill-link:hover {
-  text-decoration: none;
-}
-
-/* --- CRITICAL: ZERO GAP CIRCULAR STYLING --- */
-
-.controls-panel.circle-group {
-    position: fixed;
-    top: 16px;
-    right: 16px; 
-    z-index: 9999; 
-    display: flex;
-    gap: 0; /* ⬅️ No gap here */
-    box-shadow: none; 
-    border-radius: 0; 
-}
-
-/* Styling for all circular control buttons */
-.controls-panel .control-circle {
-    width: 40px; 
-    height: 40px; 
-    border-radius: 50%; 
-    padding: 0;
-    
-    /* Crucial for merging them */
-    margin-left: 3px; 
-    
-    /* Ensure styles like background, border, and box-shadow use your theme variables */
-    background: var(--icon-btn-bg);
-    color: var(--icon-btn-color);
-    border: 1px solid var(--icon-btn-hover-bg);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2); 
-    font-size: 18px; 
-}
-
-/* Only the first button (Speed Mode) should NOT have the negative margin */
-.controls-panel .control-circle:first-child {
-    margin-left: 0;
-}
-
-/* --- ATHLETIC PAGE REDESIGN --- */
-/* ============================================================
-   1. CORE LAYOUT & HUD BASE
-   ============================================================ */
-.hud-container {
-  position: relative;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px;
-  min-height: 100vh;
-  /* Using BioPage font family as requested */
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-  background: var(--bg-color);
-  color: var(--text-color);
-}
-
-.grid-overlay {
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background-image: radial-gradient(var(--avatar-border) 1px, transparent 1px);
-  background-size: 30px 30px;
-  pointer-events: none;
-  opacity: 0.15;
-  z-index: -1;
-}
-
-.hud-content {
-  display: grid;
-  gap: 20px;
-}
-
-/* ============================================================
-   2. PROFILE CARD (Unified Bio Style)
-   ============================================================ */
-.hud-profile-card {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 24px;
-  padding: 24px;
-  background: var(--card-bg);
-  border-radius: 14px;
-  box-shadow: 0 6px 24px var(--card-shadow);
-  border: 1px solid var(--avatar-border);
-  align-items: center;
-}
-
-.hud-avatar {
-  width: 180px;
-  height: 180px;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 16px;
-  border: 3px solid var(--avatar-border);
-  box-shadow: 0 4px 12px var(--card-shadow);
+  object-position: 47% 50%;
 }
+.page .intro-title { font-size: 21px; margin-top: 10px; }
+.intro .text-links { margin: 20px 0 28px; }
+.intro .text-links ~ p + p { margin-top: 16px; }
 
-.glitch-text {
-  font-size: clamp(23px, 4vw, 30px);
-  font-weight: 900;
-  margin: 0 0 4px;
-}
+.block { margin-top: 88px; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { padding: 20px 0; border-top: 1px solid var(--page-line); }
 
-.hud-about {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid var(--avatar-border);
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--about-color);
-}
+.job { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; }
+.job-years { line-height: 1.6; font-variant-numeric: tabular-nums; }
+.job p { margin-top: 4px; max-width: 72ch; }
 
-/* ============================================================
-   3. PROGRESSION ANALYTICS & VOLUME
-   ============================================================ */
-.volume-module {
-  background: var(--card-bg);
-  padding: 24px;
-  border-radius: 14px;
-  box-shadow: 0 6px 24px var(--card-shadow);
-  border: 1px solid var(--avatar-border);
-}
-
-.volume-stats {
+.work {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 25px;
-}
-
-.big-stat {
-  display: flex;
-  flex-direction: column;
-  border-left: 2px solid var(--pill-text);
-  padding-left: 12px;
-}
-
-.stat-label {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  color: var(--pill-text);
-  margin-bottom: 4px;
-  opacity: 0.8;
-}
-
-.stat-value {
-  font-size: clamp(28px, 4vw, 36px);
-  font-weight: 900;
-  line-height: 1;
-}
-
-.progression-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  border-top: 1px solid var(--avatar-border);
-  padding-top: 20px;
-}
-
-/* CHART LOGIC: Anchored to bottom, grow upward */
-.bars-wrapper {
-  display: flex;
-  align-items: flex-end; 
-  justify-content: space-between;
-  height: 150px;
-  gap: 10px;
-  padding: 10px;
-  background: rgba(0, 0, 0, 0.05); 
-  border-radius: 10px;
-}
-
-.bar-column {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  grid-template-columns: 45% minmax(0, 1fr);
+  gap: 40px;
   align-items: center;
+  padding: 40px 0;
+  border-top: 1px solid var(--page-line);
 }
+.work-image { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+/* Logos need white behind them to stay readable in dark mode. */
+.work-logo { aspect-ratio: 2 / 1; object-fit: contain; padding: 8% 12%; background: #ffffff; }
+.page .work h3 { font-size: 23px; line-height: 1.25; }
+.work p, .work .text-links { margin-top: 14px; }
+.page .work h3 + .muted { margin-top: 6px; }
+.work-result { font-weight: 600; }
 
-.bar-fill {
-  width: 100%;
-  border-radius: 4px 4px 0 0;
-  position: relative;
-  transition: height 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.bar-fill:hover::after {
-  content: attr(data-value);
-  position: absolute;
-  top: -25px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 10px;
-  background: var(--card-bg);
-  border: 1px solid var(--pill-text);
-  padding: 2px 6px;
-  white-space: nowrap;
-  z-index: 10;
-}
-
-.chart-year {
-  font-size: 9px;
-  margin-top: 6px;
-  opacity: 0.6;
-}
-
-/* ============================================================
-   4. PERSONAL BESTS (RECORDS)
-   ============================================================ */
-.records-grid {
+.more {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
-  margin-bottom: 35px;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto;
+  gap: 32px;
+  align-items: baseline;
 }
 
-.record-card {
-  background: var(--card-bg);
-  border: 1px solid var(--avatar-border);
-  padding: 15px;
-  border-radius: 4px;
-  position: relative;
-}
-
-.record-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0;
-  width: 10px; height: 10px;
-  border-top: 2px solid var(--pill-text);
-  border-left: 2px solid var(--pill-text);
-}
-
-.record-dist {
-  font-size: 10px;
-  color: var(--pill-text);
-  font-weight: bold;
-  text-transform: uppercase;
-  display: block;
-}
-
-.record-time {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--text-color);
-  display: block;
-}
-
-.record-meta {
-  margin-top: 10px;
-  font-size: 10px;
-  opacity: 0.6;
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid var(--avatar-border);
-  padding-top: 8px;
+@media (max-width: 800px) {
+  .page { padding: 32px 20px 64px; }
+  .intro, .work { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .intro-photo { width: 240px; aspect-ratio: 1; object-position: 47% 30%; }
+  .block { margin-top: 64px; }
+  .job, .more { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 
 /* ============================================================
-   5. MISSION LOG & TABLES
+   RUNNING PAGE
    ============================================================ */
-.history-module {
-  background: var(--card-bg);
-  border: 1px solid var(--avatar-border);
-  padding: 20px;
-  border-radius: 12px;
-}
+.back-link { margin-bottom: 32px; }
+.running-photo { aspect-ratio: 771 / 674; }
 
-.log-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: auto;
-}
+.totals, .bests { display: grid; margin: 0; border-top: 1px solid var(--page-line); padding-top: 20px; }
+.totals { grid-template-columns: 1fr 1fr; gap: 24px 48px; }
+.bests { grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.totals dd, .bests dd { margin: 0; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.totals dd { font-size: clamp(26px, 4.5vw, 42px); }
+.bests dd { font-size: 24px; }
 
-.log-table td, .log-table th {
-  padding: 8px 6px;
-  vertical-align: top;
-  line-height: 1.2;
-}
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; }
+.chart { margin: 0; }
+.chart-bars { display: flex; gap: 16px; list-style: none; margin: 20px 0 0; padding: 0; }
+.chart-bars li { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+.chart-value { font-size: 15px; font-variant-numeric: tabular-nums; }
+.chart-bar { min-height: 1px; margin: 4px 0 6px; background: var(--page-muted); }
 
-.km-cell {
-  white-space: nowrap !important;
-  width: 1%;
-  text-align: center;
-  font-weight: bold;
-}
+.races { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.races th { font-size: 15px; font-weight: 400; color: var(--page-muted); text-align: left; }
+.races th, .races td { padding: 12px 24px 12px 0; vertical-align: baseline; border-bottom: 1px solid var(--page-line); }
+.races .num { text-align: right; white-space: nowrap; }
+.races th:last-child, .races td:last-child { padding-right: 0; }
+.race-date { white-space: nowrap; }
+.race-best { font-weight: 600; }
 
-.alt-cell {
-  white-space: nowrap;
-  width: 1%;
-  text-align: center;
-}
-
-.name-cell {
-  white-space: normal !important; 
-  word-wrap: break-word;
-  min-width: 80px;
-}
-
-.date-cell {
-  white-space: normal;
-  width: 50px;
-  font-size: 11px;
-}
-
-.result-cell {
-  text-align: right;
-  white-space: nowrap;
-  width: 1%;
-  font-weight: 900;
-}
-
-/* ============================================================
-   6. SHARED UTILITIES
-   ============================================================ */
-.module-label {
-  font-size: 10px;
-  opacity: 0.5;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-}
-
-.expand-btn {
-  background: transparent;
-  border: 1px solid var(--avatar-border);
-  color: var(--pill-text);
-  font-family: ui-sans-serif, system-ui; /* Matches bio font */
-  font-size: 11px;
-  padding: 8px 16px;
-  cursor: pointer;
-  border-radius: 8px;
-  text-transform: uppercase;
-  transition: 0.2s ease;
-}
-
-.expand-btn:hover { background: var(--pill-bg); }
-.expand-btn::before { content: "[ "; }
-.expand-btn::after { content: " ]"; }
-
-.neon { color: var(--pill-text); font-weight: bold; }
-.dim { opacity: 0.5; }
-.highlight { font-weight: bold; }
-
-/* ============================================================
-   7. RESPONSIVE BREAKPOINTS (Grouped)
-   ============================================================ */
-@media (max-width: 768px) {
-  .hud-profile-card {
-    grid-template-columns: 1fr;
-    text-align: left; /* Profile left-aligned on phone */
-    padding: 20px;
-  }
-
-  .hud-avatar {
-    margin: 0 0 15px 0; /* Left-aligned avatar */
-    width: 120px;
-    height: 120px;
-  }
-
-  .hud-profile-card .pills { justify-content: flex-start; }
-
-  .progression-container, .volume-stats {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .bars-wrapper { height: 140px; }
-  .bar-fill { width: 25px; } /* Fixed width for consistent bars on phone */
-}
-
-@media (max-width: 480px) {
-  .stat-value { font-size: 25px; }
-  .glitch-text { font-size: 22px; }
-  .hud-container { padding: 16px; }
-  .log-table td, .log-table th {
-    padding: 6px 3px;
-    font-size: 11px;
-  }
-}
-
-/* Light Theme Specific Contrast Fix */
-.light-theme .record-meta {
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-  color: var(--about-color);
-  opacity: 1;
-}
-/* Selected projects stay visible without scrolling on desktop. */
-.content > *, .bio { min-width: 0; }
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.featured-grid .project-card { min-width: 0; max-width: none; }
-.project-card { display: flex; flex-direction: column; }
-.project-body { display: flex; flex-direction: column; flex: 1; }
-.project-body h4 { margin: 0 0 10px; font-size: 17px; }
-.project-body p { line-height: 1.55; margin: 0 0 14px; }
-.project-body .project-result {
-  border-left: 3px solid var(--pill-text);
-  padding-left: 10px;
-  color: var(--text-color);
-  font-weight: 500;
-}
-.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 12px; padding: 0; }
-.chip { border-radius: 6px; padding: 4px 8px; background: var(--pill-bg); color: var(--pill-text); font-size: 12px; }
-.tech-line { color: var(--about-color); font-size: 13px; margin-bottom: 16px; }
-.project-links { flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
-.project-links a.pill { display: inline-flex; color: var(--pill-text); text-decoration: none; }
-.project-links a.pill:hover { color: var(--pill-text); text-decoration: underline; }
-a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid var(--pill-text); outline-offset: 3px; }
-.project-eyebrow { color: var(--pill-text); font-weight: 700; margin-bottom: 8px; }
-.project-subtitle { display: block; margin: -6px 0 10px; font-size: 14px; color: var(--title-color); }
-.project-img-fallback { width: 100%; height: 160px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: linear-gradient(135deg, #1e293b 0%, #0b1220 100%); color: #64748b; }
-.project-concept { height: 160px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--pill-bg); color: var(--pill-text); }
-.news-controls { flex-shrink: 0; }
-.about { line-height: 1.65; }
-.about:last-child { margin-bottom: 0; }
-@media (max-width: 850px) {
-  .featured-grid { grid-template-columns: 1fr; }
-  .featured-grid .project-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
-  .featured-grid .project-img { height: 100%; max-height: 280px; }
+@media (max-width: 800px) {
+  .charts { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .bests { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
 }
 @media (max-width: 520px) {
-  .container { padding: 16px; }
-  .featured-grid .project-card { display: flex; }
-  .featured-grid .project-img { height: 180px; }
-  .projects-track .project-card { min-width: 0; width: 100%; flex-basis: 100%; }
+  .totals { column-gap: 20px; }
+  .races { font-size: 14px; line-height: 1.4; }
+  .races th { font-size: 13px; }
+  .races th, .races td { padding-right: 10px; }
+  .race-date { white-space: normal; min-width: 68px; }
 }

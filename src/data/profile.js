@@ -1,6 +1,6 @@
 export const profile = {
   name: "Dimitrios Fotiou",
-  title: "Computer Vision Engineer · Perception for Robotics & Industry",
+  title: "Computer Vision Engineer",
   role: "MEng Electrical and Computer Engineer",
   location: "Thessaloniki, Greece",
   avatar: "images/dimfot.jpg", // kept relative; component will prepend BASE_URL
@@ -8,18 +8,19 @@ export const profile = {
   socials: [
     {
       type: "github",
-      label: "@dimfot3",
+      label: "GitHub",
       url: "https://github.com/dimfot3",
     },
     {
       type: "linkedin",
-      label: "Dimitrios Fotiou",
+      label: "LinkedIn",
       url: "https://www.linkedin.com/in/dimitrios-fotiou-a74200189",
     },
   ],
   about: [
-    "I build perception systems that leave the lab and work in the field. I developed perception and sensor fusion for Greece's first autonomous Formula Student car, built multi-spectral wildfire detection for drones in the €11M EU TEMA project, and now deploy AI surface inspection on production lines for major aluminum producers at D-cube.",
-    "I work across camera and LiDAR perception, simulation for testing and synthetic data (Gazebo, CARLA, Blender), and real-time GPU inference and serving (CUDA, TensorRT, Triton Inference Server, ROS2), taking models from simulation to systems that run on real hardware.",
+    "I'm a computer vision engineer in Thessaloniki. At D-cube, I work on models that find surface defects on aluminum profiles for some of Europe's larger producers. The lines run fast, memory is limited, and the data keeps shifting as profiles and conditions change. So the models have to generalize well and adapt quickly.",
+    "Before that, I worked on wildfire detection from drones at AUTh's AIIA Lab, using RGB and infrared cameras. We evaluated it on a real fire in Sardinia. As a student, I built the computer vision pipeline and sensor fusion for Thetis, Greece's first autonomous Formula Student car. The team placed 3rd in Skidpad and 4th in Dynamic Events at FS East, at the Hungaroring.",
+    "Outside work I run long distances, on road and trail.",
   ],
 };
 
@@ -31,16 +32,12 @@ export const athletic_profile = {
   socials: [
     {
       type: "Strava",
-      label: "@dimfot3",
       url: "https://www.strava.com/athletes/124511214",
     },
     {
       type: "ITRA",
-      label: "Dimitrios Fotiou",
       url: "https://itra.run/RunnerSpace/fotiou.dimitrios.6457398",
     },
-    // Uncomment if you want a CV link:
-    // { type: "cv", label: "CV", url: "/cv_fotiou.pdf" },
   ],
-  about:  "Somewhere between the first step and the last, running brings a kind of clarity I rarely find elsewhere.",
+  about: "I like long runs, and I like them more when there's a mountain.",
 };

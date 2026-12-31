@@ -1,166 +1,110 @@
-import React from 'react';
-import { athleticProfile, progressionData } from './data/athletic'; 
-import { athletic_profile } from './data/profile'; 
-import { SocialIcon } from './Icons';
+import { athleticProfile, progressionData } from './data/athletic';
+import { athletic_profile as runner } from './data/profile';
 
+const fmt = (n) => n.toLocaleString('en-US');
+const total = (field) => progressionData.reduce((sum, d) => sum + d[field], 0);
 
-const ProfileSection = ({ athletic_profile }) => {
-  const imgSrc = `${import.meta.env.BASE_URL}${athletic_profile.avatar}`;
-  return (
-    <section className="card profile hud-profile-card">
-      <img className="avatar hud-avatar" src={imgSrc} alt={athletic_profile.name} />
-      
-      <div className="bio">
-        <h1 className="glitch-text">{athletic_profile.name}</h1>
-        
-        <div className="title" style={{ opacity: 0.7 }}>
-          {athletic_profile.title} · {athletic_profile.location}
-        </div>
-        
-        <ul className="pills">
-          <li className="pill" style={{ borderColor: '#FC4C02', background: 'transparent' }}>
-            <a href={athletic_profile.socials[0].url} target="_blank" rel="noreferrer" 
-              style={{ color: '#FC4C02', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold' }}>
-              <SocialIcon type="strava" /> STRAVA
-            </a>
-          </li>
-          <li className="pill" style={{ borderColor: '#34D399', background: 'transparent' }}>
-            <a href={athletic_profile.socials[1].url} target="_blank" rel="noreferrer" 
-              style={{ color: '#34D399', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold' }}>
-              <SocialIcon type="itra" /> ITRA
-            </a>
-          </li>
-        </ul>
-
-        <p className="about hud-about">{athletic_profile.about}</p>
-      </div>
-    </section>
-  );
-};
-
-
-const ProgressionAnalytics = ({ isSpeedMode, annualVolume, progressionData, getH }) => {
-  if (!isSpeedMode) return null;
-
-  return (
-    <section className="card section volume-module">
-      <div className="module-label" style={{ marginBottom: '20px' }}>
-        TOTAL TRAIN VOLUME // 2022-2025
-      </div>
-      
-      <div className="volume-stats-grid">
-        <div className="big-stat">
-          <span className="stat-label">Total_KM_2025</span>
-          <span className="stat-value">{annualVolume.distance}</span>
-        </div>
-        <div className="big-stat">
-          <span className="stat-label">Total_Elev_Gain_2025</span>
-          <span className="stat-value">{annualVolume.elevation}M</span>
-        </div>
-      </div>
-
-      <div className="progression-container">
-        <div className="chart-box">
-          <div className="module-label-sub">Total Distance (KM)</div>
-          <div className="bars-wrapper">
-            {progressionData.map(d => (
-              <div key={d.year} className="bar-column">
-                <div className="bar-fill" data-value={`${d.km}km`} 
-                  style={{ height: getH(d.km, 2795), background: 'var(--pill-text)', opacity: d.year === '2025' ? 1 : 0.4 }} />
-                <span className="chart-year">{d.year}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="chart-box">
-          <div className="module-label-sub">Elevation Gain (M)</div>
-          <div className="bars-wrapper">
-            {progressionData.map(d => (
-              <div key={d.year} className="bar-column">
-                <div className="bar-fill" data-value={`${d.elevation}m`} 
-                  style={{ height: getH(d.elevation, 30000), background: '#34D399', opacity: d.year === '2025' ? 1 : 0.4 }} />
-                <span className="chart-year">{d.year}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const PersonalBests = ({ records, isSpeedMode }) => (
-  <>
-    <div className="module-label" style={{marginTop: '10px'}}>PERSONAL_BEST_ARCHIVE</div>
-    <section className="records-grid">
-      {records.map((r) => (
-        <div key={r.distance} className="card record-card">
-          <span className="record-dist">{r.distance}</span>
-          <span className="record-time">{r.time}</span>
-          {!isSpeedMode && (
-            <div className="record-meta">
-              <span>PACE: {r.pace}</span>
-              <span>{r.date.split(' ')[0]}</span>
-            </div>
-          )}
-        </div>
-      ))}
-    </section>
-  </>
+const Intro = () => (
+  <header className="intro">
+    <img
+      className="intro-photo running-photo"
+      src={`${import.meta.env.BASE_URL}${runner.avatar}`}
+      alt={runner.name}
+      width="771"
+      height="674"
+    />
+    <div>
+      <h1>{runner.name}</h1>
+      <p className="intro-title">{runner.title}</p>
+      <p className="muted">{runner.location}</p>
+      <nav className="text-links" aria-label="Running profiles">
+        {runner.socials.map((s) => (
+          <a key={s.type} href={s.url} target="_blank" rel="noopener noreferrer">{s.type}</a>
+        ))}
+      </nav>
+      <p>{runner.about}</p>
+    </div>
+  </header>
 );
 
-const MissionLog = ({ raceHistory }) => (
-  <section className="card section history-module">
-    <div className="section-head">
-      <div className="module-label" style={{ marginBottom: 0 }}>MISSION_LOG // RACE_HISTORY</div>
-    </div>
-    
-    <div className="log-table-wrapper">
-      <table className="log-table">
-        <thead>
-          <tr>
-            <th>DATE</th>
-            <th>EVENT</th>
-            <th className="km-cell">KM</th>
-            <th className="alt-cell">D+</th>
-            <th style={{ textAlign: 'right' }}>RESULT</th>
-          </tr>
-        </thead>
-        <tbody>
-          {raceHistory.map((race, i) => (
-            <tr key={i} className="log-row">
-              <td className="dim date-cell">{race.date}</td>
-              <td className="highlight name-cell">{race.name}</td>
-              <td className="km-cell">{race.dist}</td>
-              <td className="dim alt-cell">{race.alt}</td>
-              <td className="neon result-cell">{race.time}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+// Bars are drawn to scale from the largest year.
+const YearChart = ({ title, field }) => {
+  const max = Math.max(...progressionData.map((d) => d[field]));
+  return (
+    <figure className="chart">
+      <figcaption>{title}</figcaption>
+      <ol className="chart-bars">
+        {progressionData.map((d) => (
+          <li key={d.year}>
+            <span className="chart-value">{fmt(d[field])}</span>
+            <span className="chart-bar" style={{ height: `${(d[field] / max) * 160}px` }} />
+            <span className="muted">{d.year}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+};
+
+const Training = () => {
+  const since = progressionData[0].year;
+  return (
+    <section className="block" aria-labelledby="training">
+      <h2 id="training">Training</h2>
+      <dl className="totals">
+        <div><dt className="muted">Total distance since {since}</dt><dd>{fmt(total('km'))} km</dd></div>
+        <div><dt className="muted">Total climbing since {since}</dt><dd>{fmt(total('elevation'))} m</dd></div>
+      </dl>
+      <div className="charts">
+        <YearChart title="Distance per year (km)" field="km" />
+        <YearChart title="Climbing per year (m)" field="elevation" />
+      </div>
+    </section>
+  );
+};
+
+const PersonalBests = () => (
+  <section className="block" aria-labelledby="personal-bests">
+    <h2 id="personal-bests">Personal bests</h2>
+    <dl className="bests">
+      {athleticProfile.records.map((r) => (
+        <div key={r.distance}><dt className="muted">{r.distance}</dt><dd>{r.time}</dd></div>
+      ))}
+    </dl>
   </section>
 );
 
-export default function AthleticPage({ isSpeedMode }) {
-  const { records, annualVolume, raceHistory } = athleticProfile;
-  // Scaling logic: Anchored to bottom, height extends UPWARD
-  const getH = (val, max) => `${Math.max((val / max) * 100, 8)}%`;
+const Races = () => (
+  <section className="block" aria-labelledby="races">
+    <h2 id="races">Races</h2>
+    <p className="muted">My best performances are in bold.</p>
+    <table className="races">
+      <thead>
+        <tr><th>Date</th><th>Race</th><th className="num">km</th><th className="num">Climb</th><th className="num">Time</th></tr>
+      </thead>
+      <tbody>
+        {athleticProfile.raceHistory.map((race) => (
+          <tr key={`${race.date} ${race.name}`} className={race.best ? 'race-best' : undefined}>
+            <td className="race-date">{race.date}</td>
+            <td>{race.name}</td>
+            <td className="num">{race.dist}</td>
+            <td className="num">{race.alt}</td>
+            <td className="num">{race.time}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+);
 
+export default function AthleticPage() {
   return (
-    <div className={`hud-container ${isSpeedMode ? 'bio-speed-mode' : ''}`}>
-      <div className="grid-overlay"></div>
-
-      <main className="hud-content">
-        <ProfileSection athletic_profile={athletic_profile} />
-
-        <ProgressionAnalytics isSpeedMode={isSpeedMode} annualVolume={annualVolume} progressionData={progressionData} getH={getH} />
-
-        <PersonalBests records={records} isSpeedMode={isSpeedMode} />
-
-        <MissionLog raceHistory={raceHistory} />
-      </main>
-    </div>
+    <main className="page">
+      <nav className="back-link"><a href="#">← Back to main page</a></nav>
+      <Intro />
+      <Training />
+      <PersonalBests />
+      <Races />
+    </main>
   );
 }
