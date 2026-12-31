@@ -18,8 +18,8 @@ export const profile = {
     },
   ],
   about: [
-    "I'm a computer vision engineer from Thessaloniki. At D-cube, I train models and deploy anomaly detection pipelines for aluminum profiles, using 2D and 3D sensors.",
-    "Before working in industry, I built a wildfire detection system for drones in an EU-funded project on natural disaster management. I started with computer vision as a student, on Greece's first autonomous Formula Student car.",
+    "I'm a computer vision engineer from Thessaloniki. I've deployed computer vision pipelines on an autonomous race car, on drones, and now in inspection systems for large aluminum producers in Europe.",
+    "At D-cube I work on anomaly detection for aluminum profiles, with 2D and 3D sensors. Before that I worked on wildfire detection in an EU project, and I started out on Greece's first autonomous Formula Student car.",
     "Outside work I run, mostly long distances.",
   ],
 };
