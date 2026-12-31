@@ -20,7 +20,7 @@ export const PROJECTS = [
     result: 'The team placed 3rd in Skidpad and 4th in Dynamic Events at FS East, at the Hungaroring.',
     featured: true,
     image: `${import.meta.env.BASE_URL}images/aristurtle.jpg`,
-    website: 'https://www.aristurtle.gr/garage/#thetisdv',
+    website: 'https://www.aristurtle.gr/cars/',
     tech: ['C++', 'ROS2', 'YOLO', 'TensorRT', 'CUDA', 'Gazebo'],
   },
   {

@@ -35,7 +35,7 @@ export const EXPERIENCE = [
     id: 'aristurtle',
     role: 'Perception & Sensor Fusion Engineer',
     org: 'Aristurtle FS Team',
-    url: 'https://www.aristurtle.gr/garage/#thetisdv',
+    url: 'https://www.aristurtle.gr/cars/',
     years: '2020–2021',
     desc: "Developed perception and sensor fusion for Thetis, the team's autonomous car.",
   },
