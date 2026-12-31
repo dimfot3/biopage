@@ -8,7 +8,7 @@ const External = ({ href, children, ...rest }) => (
 
 const ProjectLinks = ({ project: p }) => {
   const links = [
-    [p.paperLabel ?? 'Paper', p.paper], [p.codeLabel ?? 'Code', p.github], ['Project', p.website],
+    [p.paperLabel ?? 'Paper', p.paper], [p.codeLabel ?? 'Code', p.github], [p.websiteLabel ?? 'Project', p.website],
   ].filter(([, url]) => url);
   if (links.length === 0) return null;
   return (

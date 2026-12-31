@@ -40,6 +40,8 @@ export const PROJECTS = [
     imageAlt: 'A drone, and a firefighter facing a brush fire',
     github: 'https://github.com/dimfot3/RoboFireFuseNet',
     codeLabel: 'RoboFireFuseNet code',
+    website: 'https://tema-project.eu/',
+    websiteLabel: 'TEMA project',
     tech: ['Python', 'PyTorch', 'TensorRT', 'ROS2', 'Docker', 'Kubernetes', 'MinIO', 'Flask'],
   },
   {
