@@ -37,7 +37,7 @@ export const EXPERIENCE = [
     org: 'Aristurtle FS Team',
     url: 'https://www.aristurtle.gr/garage/#thetisdv',
     years: '2020–2021',
-    desc: 'Developed perception and sensor fusion for Thetis, achieving 3rd in Skidpad & 4th in Dynamic Events at FS East.',
+    desc: "Developed perception and sensor fusion for Thetis, the team's autonomous car.",
   },
   {
     id: 'auth',

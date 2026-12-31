@@ -18,9 +18,9 @@ export const profile = {
     },
   ],
   about: [
-    "I'm a computer vision engineer in Thessaloniki. At D-cube, I work on models that find surface defects on aluminum profiles for some of Europe's larger producers. The lines run fast, memory is limited, and the data keeps shifting as profiles and conditions change. So the models have to generalize well and adapt quickly.",
-    "Before that, I worked on wildfire detection from drones at AUTh's AIIA Lab, using RGB and infrared cameras. We evaluated it on a real fire in Sardinia. As a student, I built the computer vision pipeline and sensor fusion for Thetis, Greece's first autonomous Formula Student car. The team placed 3rd in Skidpad and 4th in Dynamic Events at FS East, at the Hungaroring.",
-    "Outside work I run long distances, on road and trail.",
+    "I'm a computer vision engineer from Thessaloniki. At D-cube, I train models and deploy anomaly detection pipelines for aluminum profiles, using 2D and 3D sensors.",
+    "Before working in industry, I did research on wildfire detection from drones in an EU-funded project. I started with computer vision as a student, on Greece's first autonomous Formula Student car.",
+    "Outside work I run, mostly long distances.",
   ],
 };
 

@@ -21,7 +21,7 @@ const ProjectLinks = ({ project: p }) => {
 };
 
 const Intro = () => (
-  <header className="intro">
+  <header className="intro intro-main">
     <img
       className="intro-photo"
       src={`${import.meta.env.BASE_URL}${profile.avatar}`}
