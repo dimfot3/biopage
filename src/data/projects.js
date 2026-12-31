@@ -16,6 +16,7 @@ export const PROJECTS = [
   {
     id: 'autonomous-thetis',
     title: 'Thetis · First Greek Autonomous Formula Student Vehicle',
+    subtitle: 'Aristurtle FS Team · 2020–2021',
     desc: "I built cone detection and 6D pose estimation with YOLO and Perspective-n-Point, optimized inference in C++ with CUDA and TensorRT, and implemented Kalman-based sensor fusion, all integrated as ROS2 nodes in the car's autonomy stack. I also built a Gazebo simulation of the vehicle for testing perception and localization before track runs.",
     result: 'The team placed 3rd in Skidpad and 4th in Dynamic Events at FS East, at the Hungaroring.',
     featured: true,
@@ -36,10 +37,10 @@ export const PROJECTS = [
     paper: 'https://doi.org/10.1016/j.patrec.2026.04.024',
     paperLabel: 'RoboFireFuseNet paper',
     image: `${import.meta.env.BASE_URL}images/projects/tema-drone-fire.webp`,
-    imageAlt: 'Composite of two photos: a drone, and a firefighter facing a brush fire',
+    imageAlt: 'A drone, and a firefighter facing a brush fire',
     github: 'https://github.com/dimfot3/RoboFireFuseNet',
     codeLabel: 'RoboFireFuseNet code',
-    tech: ['Python', 'PyTorch', 'TensorRT', 'ROS2', 'Docker', 'MinIO', 'Flask'],
+    tech: ['Python', 'PyTorch', 'TensorRT', 'ROS2', 'Docker', 'Kubernetes', 'MinIO', 'Flask'],
   },
   {
     id: 'thesis-detection',
@@ -55,7 +56,7 @@ export const PROJECTS = [
   },
   {
     id: 'thesis-simulation',
-    title: 'Realistic LiDAR Simulation for Indoor Reconstruction Human Perception',
+    title: 'Realistic LiDAR Simulation for Indoor Reconstruction & Human Perception',
     desc: 'I built indoor simulation scenes with animated humans and integrated ROS2 and Docker to make LiDAR perception experiments reproducible.',
     github: 'https://github.com/dimfot3/Realistic-LiDAR-Simulation-for-Indoor-Reconstruction-Human-Perception',
   },

@@ -12,7 +12,7 @@ export const EXPERIENCE = [
     id: 'aiia-cvml',
     role: 'Computer Vision Engineer & Researcher',
     org: 'AIIA Lab, AUTh',
-    url: 'https://tema-project.eu/',
+    url: 'https://aiia.csd.auth.gr/',
     years: '2024–2025',
     desc: 'Built the fire detection pipeline for the TEMA project, from model training to edge deployment, and published a first-author paper on RGB-infrared fusion.',
   },
