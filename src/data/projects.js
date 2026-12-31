@@ -19,7 +19,7 @@ export const PROJECTS = [
     desc: "I built cone detection and 6D pose estimation with YOLO and Perspective-n-Point, optimized inference in C++ with CUDA and TensorRT, and implemented Kalman-based sensor fusion, all integrated as ROS2 nodes in the car's autonomy stack. I also built a Gazebo simulation of the vehicle for testing perception and localization before track runs.",
     result: 'The team placed 3rd in Skidpad and 4th in Dynamic Events at FS East, at the Hungaroring.',
     featured: true,
-    image: `${import.meta.env.BASE_URL}images/aristurtle.jpg`,
+    image: `${import.meta.env.BASE_URL}images/aristurtle.webp`,
     website: 'https://www.aristurtle.gr/cars/',
     tech: ['C++', 'ROS2', 'YOLO', 'TensorRT', 'CUDA', 'Gazebo'],
   },
